@@ -16,7 +16,6 @@ venv/
 ENV/
 
 # MLflow artifacts
-mlruns/
 mlartifacts/
 
 # Raw data files

@@ -1,0 +1,29 @@
+seed: 42
+cv_folds: 5                      # model selection uses 5-fold cross-validated MAE
+
+data:
+  train: data/raw/train.csv
+  holdout: data/raw/holdout_features.csv
+
+findings: reports/findings.yaml  # clean_train() reads data_issues from here; train.py writes tracking here
+model_path: models/model.joblib  # app/main.py loads this file
+predictions_path: predictions/holdout_predictions.csv
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: mp141-rent
+  registered_model: mp141-rent-model
+
+experiments:
+  ridge:
+    model: ridge
+    params: {alpha: 1.0}
+  random_forest:
+    model: random_forest
+    params: {n_estimators: 200, max_depth: 12, min_samples_leaf: 2}
+  gbr:
+    model: gbr
+    params: {n_estimators: 300, learning_rate: 0.05, max_depth: 3}
+  hist_gbr:
+    model: hist_gbr
+    params: {max_iter: 300, learning_rate: 0.05, max_leaf_nodes: 15}
