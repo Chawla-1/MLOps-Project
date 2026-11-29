@@ -6,57 +6,55 @@ group_id: "G094"          # your group id, e.g. "G042"
 problem_id: "MP141"
 
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
-    present: null
-    column: null           # the column that must not be used as a feature
+    present: false
+    column: null
   unit_mixup:
-    present: null
-    column: null           # the column recorded in a different unit
-    group_value: null      # the value of locality whose rows are affected
-    factor: null           # wrong value = right value x factor
+    present: true
+    column: distance_to_campus_km
+    group_value: Sector West
+    factor: 1000
   sentinel_value:
-    present: null
-    column: null
-    value: null            # the special number typed instead of a blank
-    count: null            # how many rows have it
+    present: true
+    column: meals_per_day
+    value: 9999
+    count: 62
   duplicate_rows:
-    present: null
-    count: null            # number of EXTRA copies (rows you would delete)
+    present: true
+    count: 58
   stuck_sensor:
-    present: null
-    column: null
-    start_date: null       # first date with the stuck value, YYYY-MM-DD
-    end_date: null         # last date with the stuck value, YYYY-MM-DD
+    present: true
+    column: room_area_sqft
+    start_date: '2026-02-13'
+    end_date: '2026-03-04'
   target_typos:
-    present: null
-    count: null            # rows whose target was typed 10 times too big
+    present: false
+    count: null
   spelling_variants:
-    present: null
-    column: null
-    true_levels: null      # how many real categories there are after cleaning
+    present: true
+    column: furnishing
+    true_levels: 3
 
 tracking:
-  experiment_name: null
-  best_run_id: null        # the MLflow run id of your v1 model
-  registered_model_name: null
-  champion_version: null
+  experiment_name: mp141-rent
+  best_run_id: e4a02d3da00742f2a786bb8ff6e06e3c        # the MLflow run id of your v1 model
+  registered_model_name: mp141-rent-model
+  champion_version: 2
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins
-    distance_to_campus_km: 0.0250
-    room_area_sqft: 0.2270
+    distance_to_campus_km: 0.025
+    room_area_sqft: 0.1268
     sharing: 0.0188
-    meals_per_day: 0.0190
+    meals_per_day: 0.019
     building_age_yr: 4.2858
     wifi_mbps: 0.0418
   most_drifted_feature: building_age_yr
   mae_by_group:            # v1 on later.csv, per value of locality
-    'Sector East': null
-    'Sector West': null
-    'Market Side': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    'Market Side': 1915.54
+    'Sector East': 1813.24
+    'Sector West': 3295.6
+  worst_served_group: Sector West
+  mae_v1_on_check: 2751.46    # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 1829.85    # v2 on the same rows
+  decision: promote           # promote or keep
